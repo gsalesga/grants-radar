@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "run_log.schema.json",
+  "title": "Run log entry",
+  "description": "One append-only entry per CLI command run.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "version",
+    "command",
+    "started_at",
+    "finished_at",
+    "today",
+    "status",
+    "input_sha256",
+    "output_sha256",
+    "counts"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{12}$"
+    },
+    "version": {
+      "type": "string"
+    },
+    "command": {
+      "enum": [
+        "fetch",
+        "pre",
+        "post"
+      ]
+    },
+    "started_at": {
+      "type": "string",
+      "minLength": 20
+    },
+    "finished_at": {
+      "type": "string",
+      "minLength": 20
+    },
+    "today": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "unchanged",
+        "error"
+      ]
+    },
+    "input_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "output_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "message": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "evaluation.schema.json",
+  "title": "Evaluation",
+  "description": "Rule-based, AI or human evaluation of one grant call.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "grant_id",
+    "eligibility",
+    "interest",
+    "urgency",
+    "effort",
+    "score",
+    "decision",
+    "reasons",
+    "reviewer",
+    "evaluated_on",
+    "grant_sha256"
+  ],
+  "properties": {
+    "grant_id": {
+      "type": "string",
+      "pattern": "^(BDNS|FEED|MANUAL)-[A-Za-z0-9]+$"
+    },
+    "eligibility": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "interest": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "urgency": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "effort": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Expected application effort (100 = very high)."
+    },
+    "score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "decision": {
+      "enum": [
+        "pursue",
+        "watch",
+        "discard"
+      ]
+    },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reviewer": {
+      "enum": [
+        "rules",
+        "ai",
+        "human"
+      ]
+    },
+    "evaluated_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "grant_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

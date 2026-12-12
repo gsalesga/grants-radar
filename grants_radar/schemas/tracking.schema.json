@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tracking.schema.json",
+  "title": "Tracking item",
+  "description": "Lifecycle status of one grant call.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "grant_id",
+    "status",
+    "updated_on",
+    "notes"
+  ],
+  "properties": {
+    "grant_id": {
+      "type": "string",
+      "pattern": "^(BDNS|FEED|MANUAL)-[A-Za-z0-9]+$"
+    },
+    "status": {
+      "enum": [
+        "new",
+        "reviewing",
+        "pursuing",
+        "submitted",
+        "discarded",
+        "closed"
+      ]
+    },
+    "updated_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

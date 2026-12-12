@@ -1,0 +1,195 @@
+{
+  "_notice": "Fictional data for demos and tests only. Every code, organisation, date and amount is invented and does not describe a real grant call.",
+  "bdns": [
+    {
+      "segments": [
+        "central-government",
+        "keyword-digitalization"
+      ],
+      "search": {
+        "numeroConvocatoria": "000001",
+        "descripcion": "Fictional digitalization vouchers for small businesses",
+        "fechaRecepcion": "2026-02-10",
+        "nivel1": "STATE",
+        "nivel2": "EXAMPLE MINISTRY",
+        "nivel3": "Example Foundation"
+      },
+      "detail": {
+        "abierto": true,
+        "fechaInicioSolicitud": "2026-02-15",
+        "fechaFinSolicitud": "2026-03-05",
+        "textFin": null,
+        "tiposBeneficiarios": [
+          {
+            "descripcion": "SME"
+          },
+          {
+            "descripcion": "Self-employed"
+          }
+        ],
+        "regiones": [
+          {
+            "descripcion": "National"
+          }
+        ],
+        "presupuestoTotal": 250000,
+        "descripcionFinalidad": "Digital transformation",
+        "sedeElectronica": "https://example.org/calls/000001"
+      }
+    },
+    {
+      "segments": [
+        "central-government"
+      ],
+      "search": {
+        "numeroConvocatoria": "000002",
+        "descripcion": "Sample Municipality energy efficiency programme for SME consortium projects",
+        "fechaRecepcion": "2026-02-20",
+        "nivel1": "LOCAL",
+        "nivel2": "REGIONA",
+        "nivel3": "Sample Municipality"
+      },
+      "detail": {
+        "abierto": true,
+        "fechaInicioSolicitud": "2026-02-21",
+        "fechaFinSolicitud": "2026-03-12",
+        "textFin": null,
+        "tiposBeneficiarios": [
+          {
+            "descripcion": "SME"
+          }
+        ],
+        "regiones": [
+          {
+            "descripcion": "RegionA"
+          }
+        ],
+        "presupuestoTotal": 90000,
+        "descripcionFinalidad": "Energy",
+        "sedeElectronica": "https://example.org/calls/000002"
+      }
+    },
+    {
+      "segments": [
+        "central-government"
+      ],
+      "search": {
+        "numeroConvocatoria": "000003",
+        "descripcion": "Fictional fisheries fleet modernisation aid",
+        "fechaRecepcion": "2026-02-01",
+        "nivel1": "STATE",
+        "nivel2": "EXAMPLE MINISTRY",
+        "nivel3": "Example Foundation"
+      },
+      "detail": {
+        "abierto": true,
+        "fechaInicioSolicitud": "2026-02-01",
+        "fechaFinSolicitud": "2026-04-30",
+        "tiposBeneficiarios": [
+          {
+            "descripcion": "SME"
+          }
+        ],
+        "regiones": [
+          {
+            "descripcion": "National"
+          }
+        ],
+        "presupuestoTotal": 500000
+      }
+    },
+    {
+      "segments": [
+        "keyword-digitalization"
+      ],
+      "search": {
+        "numeroConvocatoria": "000004",
+        "descripcion": "Example Foundation innovation and training grants",
+        "fechaRecepcion": "2026-02-05",
+        "nivel1": "OTHER",
+        "nivel3": "Example Foundation"
+      },
+      "detail": {
+        "abierto": true,
+        "fechaInicioSolicitud": "2026-02-05",
+        "fechaFinSolicitud": "2026-05-15",
+        "tiposBeneficiarios": [
+          {
+            "descripcion": "SME"
+          }
+        ],
+        "regiones": [
+          {
+            "descripcion": "RegionB"
+          }
+        ],
+        "presupuestoTotal": 40000
+      }
+    },
+    {
+      "segments": [
+        "central-government"
+      ],
+      "search": {
+        "numeroConvocatoria": "000005",
+        "descripcion": "Sample Municipality cultural events call",
+        "fechaRecepcion": "2026-01-02",
+        "nivel1": "LOCAL",
+        "nivel3": "Sample Municipality"
+      },
+      "detail": {
+        "abierto": true,
+        "fechaInicioSolicitud": "2026-01-03",
+        "fechaFinSolicitud": "2026-01-31",
+        "tiposBeneficiarios": [
+          {
+            "descripcion": "Non-profit"
+          }
+        ],
+        "regiones": [
+          {
+            "descripcion": "RegionA"
+          }
+        ],
+        "presupuestoTotal": 15000
+      }
+    },
+    {
+      "segments": [
+        "keyword-digitalization"
+      ],
+      "search": {
+        "numeroConvocatoria": "000006",
+        "descripcion": "Innovation and digitalization support programme",
+        "fechaRecepcion": "2026-02-25",
+        "nivel1": "STATE",
+        "nivel3": "Example Foundation"
+      },
+      "detail": {
+        "abierto": true,
+        "fechaInicioSolicitud": "2026-02-26",
+        "fechaFinSolicitud": null,
+        "textFin": "Until the budget is exhausted",
+        "tiposBeneficiarios": [],
+        "regiones": [
+          {
+            "descripcion": "National"
+          }
+        ],
+        "presupuestoTotal": null
+      }
+    }
+  ],
+  "feeds": [
+    {
+      "source": "demo-gazette",
+      "xml": "fictional_feed.xml",
+      "region": "National",
+      "organization": "Demo Official Gazette",
+      "match_keywords": [
+        "grant",
+        "aid"
+      ]
+    }
+  ]
+}

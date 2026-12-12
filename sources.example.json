@@ -1,0 +1,38 @@
+{
+  "_notice": "Public data reuse: grant calls come from Spain's National Grants Database (BDNS), published by the Ministry of Finance (IGAE) through the public InfoSubvenciones portal, and from official gazettes such as the BOE. Reuse is allowed under each source's terms: cite the source, do not alter the meaning of the data and do not imply endorsement. Always check the official call before applying.",
+  "bdns": {
+    "enabled": true,
+    "base_url": "https://www.infosubvenciones.es/bdnstrans/api",
+    "page_size": 50,
+    "max_pages": 10,
+    "lookback_days": 30,
+    "fetch_details": true,
+    "segments": [
+      {
+        "id": "central-government",
+        "params": {
+          "tipoAdministracion": "C"
+        }
+      },
+      {
+        "id": "keyword-digitalization",
+        "params": {
+          "descripcion": "digitalización",
+          "descripcionTipoBusqueda": 1
+        }
+      }
+    ]
+  },
+  "feeds": [
+    {
+      "id": "boe-grants",
+      "enabled": false,
+      "url": "https://www.boe.es/rss/canal.php?c=ayudas",
+      "region": "National",
+      "match_keywords": [
+        "subvenci",
+        "ayuda"
+      ]
+    }
+  ]
+}

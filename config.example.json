@@ -1,0 +1,66 @@
+{
+  "_notice": "Generic example profile. Replace every value with your own criteria.",
+  "profile": {
+    "name": "Example SME profile",
+    "regions": [
+      "National",
+      "RegionA"
+    ],
+    "beneficiary_types": [
+      "SME",
+      "Self-employed"
+    ],
+    "include_keywords": {
+      "digitalization": 3,
+      "energy efficiency": 2,
+      "innovation": 2,
+      "training": 1
+    },
+    "exclude_keywords": [
+      "fisheries",
+      "large enterprises only"
+    ],
+    "min_budget": 0
+  },
+  "weights": {
+    "eligibility": 0.4,
+    "interest": 0.3,
+    "urgency": 0.2,
+    "effort": 0.1
+  },
+  "interest_saturation": 5,
+  "urgency": {
+    "unknown_deadline": 30,
+    "bands": [
+      [
+        5,
+        100
+      ],
+      [
+        14,
+        75
+      ],
+      [
+        45,
+        50
+      ]
+    ],
+    "default": 25
+  },
+  "effort": {
+    "default": 50,
+    "keywords": {
+      "consortium": 85,
+      "co-financing": 70,
+      "simplified": 20,
+      "voucher": 20
+    }
+  },
+  "thresholds": {
+    "pursue": 70,
+    "watch": 40,
+    "deadline_warning_days": 14,
+    "deadline_critical_days": 5,
+    "stale_review_days": 60
+  }
+}

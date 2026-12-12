@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grants-radar"
+version = "0.1.0"
+description = "Deterministic, auditable radar for public grant calls (Spain's BDNS API and official feeds) built for AI-agent review workflows."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "gsalesga" }]
+keywords = ["public-grants", "bdns", "open-data", "ai-agents", "deterministic-ai"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Office/Business",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/gsalesga/grants-radar"
+
+[project.scripts]
+grants-radar = "grants_radar.cli:main"
+
+[tool.setuptools]
+packages = ["grants_radar"]
+
+[tool.setuptools.package-data]
+grants_radar = ["schemas/*.json"]

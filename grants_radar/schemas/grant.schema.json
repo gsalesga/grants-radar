@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "grant.schema.json",
+  "title": "Grant call",
+  "description": "A normalised public grant call collected from the BDNS API, an official feed or entered manually.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "source",
+    "title",
+    "organization",
+    "regions",
+    "url",
+    "published",
+    "open_date",
+    "close_date",
+    "deadline_text",
+    "budget",
+    "beneficiaries",
+    "purpose",
+    "segments",
+    "raw_open_flag"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(BDNS|FEED|MANUAL)-[A-Za-z0-9]+$"
+    },
+    "source": {
+      "type": "string",
+      "pattern": "^(bdns|manual|feed:[A-Za-z0-9_-]+)$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "organization": {
+      "type": "string",
+      "minLength": 1
+    },
+    "regions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^https?://"
+    },
+    "published": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "open_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "close_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "deadline_text": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "budget": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "beneficiaries": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "purpose": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "raw_open_flag": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "BDNS 'abierto' flag as published. Not reliable on its own."
+    },
+    "first_seen": {
+      "type": "string",
+      "format": "date"
+    },
+    "last_seen": {
+      "type": "string",
+      "format": "date"
+    }
+  }
+}

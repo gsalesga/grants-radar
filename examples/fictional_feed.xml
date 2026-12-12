@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fictional RSS feed for demos and tests. Not a real gazette. -->
+<rss version="2.0">
+  <channel>
+    <title>Demo Official Gazette (fictional)</title>
+    <link>https://example.org/gazette</link>
+    <description>Fictional announcements used by grants-radar tests.</description>
+    <item>
+      <title>Order announcing fictional training grants for small businesses</title>
+      <link>https://example.org/gazette/2026/001</link>
+      <guid>DEMO-GAZETTE-2026-001</guid>
+      <pubDate>Mon, 23 Feb 2026 08:00:00 +0100</pubDate>
+      <description>Fictional call. Training aid for SME staff.</description>
+    </item>
+    <item>
+      <title>Appointment of a fictional committee</title>
+      <link>https://example.org/gazette/2026/002</link>
+      <guid>DEMO-GAZETTE-2026-002</guid>
+      <pubDate>Tue, 24 Feb 2026 08:00:00 +0100</pubDate>
+      <description>Not related to funding.</description>
+    </item>
+  </channel>
+</rss>
