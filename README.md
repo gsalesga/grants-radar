@@ -1,5 +1,7 @@
 # grants-radar
 
+[![CI](https://github.com/gsalesga/grants-radar/actions/workflows/ci.yml/badge.svg)](https://github.com/gsalesga/grants-radar/actions/workflows/ci.yml)
+
 **A deterministic, auditable radar for public grant calls, designed for AI-agent workflows.**
 
 grants-radar collects grant calls from Spain's public **BDNS API** (National Grants Database) and from official RSS/Atom feeds such as the **BOE**. It scores each call against a profile you write in a config file and hands only the relevant calls to an AI or human reviewer. Then it publishes alerts and a self-contained HTML dashboard.
