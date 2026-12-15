@@ -46,6 +46,8 @@ def validate(instance, schema: dict, path: str = "$") -> list:
     if isinstance(instance, str):
         if len(instance) < schema.get("minLength", 0):
             errors.append(f"{path}: shorter than {schema['minLength']}")
+        if "maxLength" in schema and len(instance) > schema["maxLength"]:
+            errors.append(f"{path}: longer than {schema['maxLength']} characters")
         if "pattern" in schema and not re.search(schema["pattern"], instance):
             errors.append(f"{path}: does not match {schema['pattern']}")
         if schema.get("format") == "date":
@@ -73,6 +75,8 @@ def validate(instance, schema: dict, path: str = "$") -> list:
     if isinstance(instance, list):
         if len(instance) < schema.get("minItems", 0):
             errors.append(f"{path}: fewer than {schema['minItems']} items")
+        if "maxItems" in schema and len(instance) > schema["maxItems"]:
+            errors.append(f"{path}: more than {schema['maxItems']} items")
         if schema.get("uniqueItems"):
             seen = [json.dumps(v, sort_keys=True) for v in instance]
             if len(seen) != len(set(seen)):

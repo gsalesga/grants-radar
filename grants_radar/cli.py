@@ -9,6 +9,7 @@ from datetime import date
 
 from . import __version__
 from .config import ConfigError
+from .grok_reviewer import DEFAULT_LIMIT, DEFAULT_MODEL, review
 from .pipeline import (PipelineError, current_alerts, fetch, init, post, pre, render_dashboard,
                        resolve_paths, validate_all)
 from .util import parse_date
@@ -41,6 +42,15 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--since", help="BDNS registration date lower bound YYYY-MM-DD")
     p = sub.add_parser("pre", help="score with rules and write the review queue")
     p.add_argument("--force", action="store_true", help="ignore the input fingerprint")
+    p = sub.add_parser("review", help="optional: AI review of the queued calls with the xAI (Grok) API")
+    p.add_argument("--dir", dest="dir", default=argparse.SUPPRESS,
+                   help="working directory (same as the global --dir)")
+    p.add_argument("--provider", choices=["xai"], required=True, help="AI provider (only 'xai' for now)")
+    p.add_argument("--dry-run", action="store_true",
+                   help="print the requests that would be sent; no network call, no XAI_API_KEY needed")
+    p.add_argument("--model", help=f"model name (env GRANTS_RADAR_XAI_MODEL, default: {DEFAULT_MODEL})")
+    p.add_argument("--limit", type=int, default=DEFAULT_LIMIT,
+                   help=f"maximum number of queued calls to review (default: {DEFAULT_LIMIT})")
     p = sub.add_parser("post", help="validate, sync tracking, alerts and dashboard")
     p.add_argument("--force", action="store_true", help="regenerate outputs even if unchanged")
     sub.add_parser("validate", help="validate data files against the JSON schemas")
@@ -69,6 +79,18 @@ def main(argv=None) -> int:
         elif args.command == "pre":
             result = pre(paths, _today(args.today), force=args.force)
             _emit(args, result, f"pre: {result['status']}, {result['queued']} item(s) to review")
+        elif args.command == "review":
+            result = review(paths, _today(args.today), provider=args.provider, model=args.model,
+                            dry_run=args.dry_run, limit=args.limit)
+            if result["status"] == "dry-run":
+                _emit(args, result, json.dumps(result, ensure_ascii=False, indent=2))
+            else:
+                _emit(args, result, f"review: {result['reviewed']}/{result['selected']} reviewed with "
+                                    f"{result['model']}, {len(result['failed'])} failed; {result['next_step']}")
+                if result["failed"]:
+                    for item in result["failed"]:
+                        print(f"error: {item['grant_id']}: {item['error']}", file=sys.stderr)
+                    return 2
         elif args.command == "post":
             result = post(paths, _today(args.today), force=args.force)
             _emit(args, result, f"post: {result['status']}, {result['alerts']} alert(s), "

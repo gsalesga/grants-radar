@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "grants-radar"
-version = "0.1.0"
+version = "0.2.0"
 description = "Deterministic, auditable radar for public grant calls (Spain's BDNS API and official feeds) built for AI-agent review workflows."
 readme = "README.md"
 requires-python = ">=3.10"
